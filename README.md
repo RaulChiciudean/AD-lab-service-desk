@@ -58,7 +58,6 @@ I logged in on the domain-joined client with users from different OUs:
 | Network settings looked correct but were not | Subnet mask was `255.0.0.0` instead of `255.255.255.0` | Corrected the mask and re-checked with `ipconfig /all` |
 | DNS returned old addresses | Stale records remained after the IP change | Deleted the old A/AAAA records, ran `ipconfig /registerdns`, restarted Netlogon, verified with `nslookup local.lab` |
 | GPO did not apply to existing users | The accounts were in the domain root, not in the OU the GPO is linked to | Moved the users into the HR, IT and Sales OUs |
-| Domain join failed with "specified username is invalid" | [write the real cause, e.g. keyboard layout / wrong format] | [write what fixed it] |
 
 ## Limitations and next steps
 
