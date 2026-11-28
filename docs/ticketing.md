@@ -19,8 +19,8 @@ and sign-in uses Active Directory accounts (LDAP).
 3. Connected GLPI to AD over LDAP (Base DN `DC=local,DC=lab`, login field `samaccountname`).
 4. Imported users and the HR-Staff, IT-Support and Sales-Team groups.
 5. Defined roles: IT staff = Technician, other users = Self-Service.
-6. Created ticket categories and resolved [5] tickets from real lab problems.
-7. Wrote [2] knowledge base articles.
+6. Created ticket categories and resolved 5 tickets from real lab problems.
+7. Wrote 2 knowledge base articles.
 
 ![LDAP test](../screenshots/20-glpi-ldap-test.png)
 ![Imported users](../screenshots/21-glpi-users-imported.png)
@@ -39,11 +39,10 @@ solution -> user approves -> closed.
 ## Resolved tickets
 | Ticket | Category | Cause | Fix |
 |---|---|---|---|
-| [title] | Network & DNS | stale DNS records | removed records, re-registered, flushed cache |
-| [title] | Group Policy | intended policy | verified with gpresult |
-| [title] | Account & Access | user in wrong container | moved to OU, gpupdate |
-| [title] | Account & Access | password expired (sub-code 532) | reset password |
-| [title] | [category] | [cause] | [fix] |
+| Domain-joined PC cannot resolve internal names | Network & DNS | stale DNS records | removed records, re-registered, flushed cache |
+| Control Panel is blocked for IT staff| Group Policy | intended policy | verified with gpresult |
+| Group Policy not applied to a new user | Account & Access | user in wrong container | moved to OU, gpupdate |
+| Cannot sign in with domain account: password expired| Account & Access | password expired (sub-code 532) | reset password |
 
 ![Ticket list](../screenshots/35-tickets-list.png)
 
@@ -69,7 +68,9 @@ solution -> user approves -> closed.
 | Technician can't see tickets | user only had Self-Service profile | added Technician profile |
 
 ## Lessons learned
-- [2-3 honest sentences about what you learned]
+- How to configure Ubuntu, AD and GLPI
+- How to manage tickets and roles on GLPI
+- How to solve tehnical problems when creating users, passwords and specific roles
 
 ## Next steps
 - Forward AD security events to Wazuh and write detections (Event IDs 4625, 4720, 4728).
