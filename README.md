@@ -78,6 +78,4 @@ I logged in on the domain-joined client with users from different OUs:
 - No ticketing system yet.
 - Not yet connected to a SIEM.
 
-Next steps: add a second GPO, set up a ticketing system (osTicket or GLPI) with knowledge-base articles, and send Windows logs to Wazuh.
-
 Related project: [Home SIEM lab with Wazuh](https://github.com/RaulChiciudean/Home-lab-Wazuh-SIEM-brute-force-FIM-detection)
