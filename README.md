@@ -35,6 +35,19 @@ The `IT-Restrictions` GPO is linked to the **IT** OU and enables *Prohibit acces
 ![GPO settings](screenshots/03-gpo-settings.png)
 ![GPO link](screenshots/04-gpo-link.png)
 
+## Ticketing (GLPI + Active Directory)
+
+A GLPI service desk (Ubuntu Server, Apache, PHP-FPM, MariaDB) is integrated with the
+`local.lab` domain through LDAP. Users and groups are imported from Active Directory,
+IT staff work as technicians and other users open tickets through the self-service
+portal. I resolved several tickets based on real problems from this lab and wrote
+knowledge base articles for the recurring ones.
+
+![Ticket list](screenshots/35-tickets-list.png)
+
+Full details (architecture, LDAP integration, ticket workflow, security notes and
+troubleshooting): [docs/ticketing.md](docs/ticketing.md)
+
 ### Verification
 
 I logged in on the domain-joined client with users from different OUs:
