@@ -29,8 +29,6 @@ on it, which forwards Windows Event Log data to the manager already built in Pro
    `Security`, `System` and `Application` Windows event channels via `eventchannel`
    log format - no extra configuration was needed.
 
-![Agent registered and active](../screenshots/[agent-active].png)
-
 ## Detections verified
 Three real Active Directory security events were generated on purpose and confirmed as
 alerts in the Wazuh dashboard (Threat Hunting), filtered by `agent.name: AD-DC01`.
