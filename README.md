@@ -62,6 +62,14 @@ I logged in on the domain-joined client with users from different OUs:
 
 ![gpresult output](screenshots/08-gpresult.png)
 
+## Security Monitoring (Wazuh)
+
+A Wazuh agent on the domain controller forwards Windows Security events to the existing
+Wazuh SIEM, detecting failed logons, account creation and privilege escalation (Domain
+Admins membership changes).
+
+Details: [docs/wazuh-ad-detection.md](docs/wazuh-ad-detection.md)
+
 ## Problems and fixes
 
 | Problem | Cause | Fix |
@@ -72,10 +80,5 @@ I logged in on the domain-joined client with users from different OUs:
 | DNS returned old addresses | Stale records remained after the IP change | Deleted the old A/AAAA records, ran `ipconfig /registerdns`, restarted Netlogon, verified with `nslookup local.lab` |
 | GPO did not apply to existing users | The accounts were in the domain root, not in the OU the GPO is linked to | Moved the users into the HR, IT and Sales OUs |
 
-## Limitations and next steps
-
-- Only one GPO is configured, and it only blocks Control Panel.
-- No ticketing system yet.
-- Not yet connected to a SIEM.
 
 Related project: [Home SIEM lab with Wazuh](https://github.com/RaulChiciudean/Home-lab-Wazuh-SIEM-brute-force-FIM-detection)
