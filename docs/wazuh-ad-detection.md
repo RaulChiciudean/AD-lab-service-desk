@@ -44,12 +44,12 @@ alerts in the Wazuh dashboard (Threat Hunting), filtered by `agent.name: AD-DC01
 ![Domain Admins alert](../screenshots/52-wazuh-alert-4728.png)
 
 ## How I generated each event
-- **4625**: attempted to sign in with a valid domain account (`[username]`) and a wrong
-  password, 3 times, from [the Windows 11 client / the domain controller logon screen].
+- **4625**: attempted to sign in with a valid domain account (`Administrator`) and a wrong
+  password, 3 times, from the domain controller logon screen.
 - **4720**: created a test account with PowerShell:
   ```powershell
   New-ADUser -Name "Test Wazuh" -SamAccountName "test.wazuh" `
-    -AccountPassword (ConvertTo-SecureString "[password]" -AsPlainText -Force) -Enabled $true
+    -AccountPassword (ConvertTo-SecureString "P@ssword_lab" -AsPlainText -Force) -Enabled $true
   ```
 - **4728**: added the test account to Domain Admins, confirmed the alert, then removed it
   immediately:
