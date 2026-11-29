@@ -1,6 +1,6 @@
 # AD Lab: Active Directory Service Desk Environment
 
-A Windows Server 2022 Active Directory lab with organizational units, users, security groups and a Group Policy, tested from a domain-joined Windows 11 client.
+A Windows Server 2025 Active Directory lab with organizational units, users, security groups and a Group Policy, tested from a domain-joined Windows 11 client.
 
 ## Environment
 
@@ -8,8 +8,8 @@ A Windows Server 2022 Active Directory lab with organizational units, users, sec
 
 | Component | Details |
 |---|---|
-| Domain controller | Windows Server 2022 (AD DS + DNS), static IP `10.0.2.50` |
-| Client | Windows 11 Enterprise Evaluation, joined to the domain, IP `[10.0.2.60]` |
+| Domain controller | Windows Server 2025 (AD DS + DNS), static IP `10.0.2.50` |
+| Client | Windows 11 Enterprise Evaluation, joined to the domain, IP `10.0.2.60` |
 | Domain | `local.lab` |
 | Hypervisor | VirtualBox 7.2 |
 | Network | VirtualBox NAT Network, `10.0.2.0/24` |
