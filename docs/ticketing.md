@@ -73,5 +73,5 @@ solution -> user approves -> closed.
 - How to solve tehnical problems when creating users, passwords and specific roles
 
 ## Next steps
-- Forward AD security events to Wazuh and write detections (Event IDs 4625, 4720, 4728).
-- Move LDAP to LDAPS.
+This was extended with AD security event detection: see
+[docs/wazuh-ad-detection.md](wazuh-ad-detection.md).
