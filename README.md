@@ -70,6 +70,9 @@ Admins membership changes).
 
 Details: [docs/wazuh-ad-detection.md](docs/wazuh-ad-detection.md)
 
+Analyst-style write-ups of these alerts (triage steps, verdict, what I'd do in
+production): [docs/incident-casebook.md](docs/incident-casebook.md)
+
 ## Problems and fixes
 
 | Problem | Cause | Fix |
