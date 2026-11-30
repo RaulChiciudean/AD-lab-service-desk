@@ -8,11 +8,16 @@ checked, and what I would do next.
 ## Case 1 — Repeated failed logons (Event ID 4625)
 
 **Alert:** Wazuh rule 60122, level 5, 3 hits
-**Source:** [host/IP]
+**Source:** domain controller `AD-DC01`, `10.0.2.50` (console logon screen, logon type 2)
 **Account:** Administrator
 
 ### What the alert shows
-[paste/describe the raw alert fields: source IP, target account, logon type, timestamp]
+Three failed logon attempts (Event ID 4625) against the local Administrator account,
+generated from the domain controller's own console logon screen, logon type 2
+(interactive) — not a network logon type (3), so this was not a remote attack attempt.
+Exact time of the attempts: see the event timestamp in Wazuh Threat Hunting (I generated
+these live, so the timestamp is whenever this test was run — fill in from the dashboard
+if you want the precise time in here).
 
 ### Triage questions I asked
 - Is this one account or many? (single-account brute-force vs. password spray)
@@ -20,9 +25,11 @@ checked, and what I would do next.
 - Did any attempt succeed right after the failures?
 
 ### Investigation steps
-1. [checked Wazuh Threat Hunting for related events around the same timestamp]
-2. [checked if the account got locked out — Event ID 4740]
-3. [confirmed no successful logon followed]
+1. Checked Wazuh Threat Hunting for related events in the same time window — only the
+   3 failed attempts, no successful logon (4624) and no other accounts involved.
+2. Checked whether the account got locked out (Event ID 4740) — it did not, since the
+   lab's default lockout threshold wasn't configured to trigger at 3 attempts.
+3. Confirmed no successful logon followed the failures.
 
 ### Verdict
 Benign — self-generated test (failed sign-in attempts from the domain controller
@@ -41,15 +48,21 @@ logon screen).
 **Account created:** test.wazuh
 
 ### What the alert shows
-[fields: who created it, when, from which host]
+Account `test.wazuh` created with `New-ADUser` run from the domain controller `AD-DC01`
+(`10.0.2.50`) under the Administrator account, which is the only account with rights to
+create users in this lab. The account landed in the domain root, not one of the
+HR/IT/Sales OUs, since it was created purely to trigger the detection, not to represent
+a real employee.
 
 ### Triage questions I asked
 - Was this creation authorized/expected (change ticket, known admin activity)?
 - What group was the account added to right after creation?
 
 ### Investigation steps
-1. [checked who has permission to create accounts in this OU]
-2. [checked immediate follow-up actions on the same account — see Case 3]
+1. Checked who has permission to create accounts in this lab — only the built-in
+   Administrator account, so the actor was known and expected.
+2. Checked for immediate follow-up actions on the same account — see Case 3, where it
+   was added to Domain Admins a few minutes later as part of the same test.
 
 ### Verdict
 Benign — lab test account created via PowerShell (`New-ADUser`) for detection testing.
@@ -66,7 +79,10 @@ Benign — lab test account created via PowerShell (`New-ADUser`) for detection 
 **Account:** test.wazuh
 
 ### What the alert shows
-[fields: account added, group, who performed the action, timestamp]
+`test.wazuh` added to the **Domain Admins** security group via `Add-ADGroupMember`, run
+from the domain controller under the Administrator account — the same session that
+created the account in Case 2. Removed again shortly after with `Remove-ADGroupMember`,
+which is the second of the two recorded hits for this rule.
 
 ### Triage questions I asked
 - Is this the highest-privilege group in the domain? (yes — Domain Admins)
@@ -94,5 +110,14 @@ Benign — self-generated test event.
 | Added to Domain Admins | 4728 | 12 | Benign (self-test) | Immediate escalation, not L1-only triage |
 
 ## What this exercise taught me
-[reflection: how severity levels map to real urgency, why context matters more than
-the raw event, how I'd structure a handoff note for the next shift]
+Severity level alone doesn't tell the whole story, a level 5 alert can
+be completely routine, while a level 12 alert (Domain Admins membership change) demands
+an immediate reaction almost regardless of context, because the blast radius of that one
+action is so much bigger. 
+
+What actually decides whether an alert is urgent is
+the context around it: who the actor is, whether the action matches an expected change,
+and what happened immediately before and after. Writing these cases up also made me
+think about handoffs, if I were passing an open alert to the next shift I'd want to
+give them the verdict and the reasoning, not just the raw alert so they don't have to
+redo the same investigation from zero.
